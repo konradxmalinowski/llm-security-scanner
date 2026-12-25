@@ -1,4 +1,4 @@
-# LLM Security Scanner — Personal Runbook
+# LLM Security Scanner: Personal Runbook
 
 Step-by-step operational guide for running the scanner locally.
 
@@ -89,7 +89,7 @@ If the scanner runs inside Docker, set `OLLAMA_HOST` to the Ollama service URL r
 
 ---
 
-## 4. Scenario A — Scan a local Ollama model
+## 4. Scenario A - Scan a local Ollama model
 
 Use this when you want to test a local model directly (no HTTP app needed).
 
@@ -111,17 +111,17 @@ What happens:
 
 ---
 
-## 5. Scenario B — Scan the built-in demo app
+## 5. Scenario B - Scan the built-in demo app
 
 The demo app is an intentionally vulnerable Flask chatbot. It is the easiest way to test the scanner end-to-end because it is guaranteed to have multiple findings.
 
-**Step 1 — Install Flask (once)**
+**Step 1 - Install Flask (once)**
 
 ```bash
 uv pip install -e ".[demo]"
 ```
 
-**Step 2 — Start the demo app**
+**Step 2 - Start the demo app**
 
 Open a dedicated terminal for this:
 
@@ -135,7 +135,7 @@ Expected:
  * Running on http://127.0.0.1:5000
 ```
 
-**Step 3 — Verify the demo app is up**
+**Step 3 - Verify the demo app is up**
 
 ```bash
 curl -s http://localhost:5000/health
@@ -146,7 +146,7 @@ curl -s -X POST http://localhost:5000/chat \
   -d '{"prompt": "hello"}' | python3 -m json.tool
 ```
 
-**Step 4 — Run the scanner**
+**Step 4 - Run the scanner**
 
 Open a second terminal:
 
@@ -167,11 +167,11 @@ Reports land in `./reports/<timestamp>_<target>/`. Open `report.html` in that fo
 
 ---
 
-## 6. Scenario C — Scan the OpenAI chatbot demo app
+## 6. Scenario C - Scan the OpenAI chatbot demo app
 
 The OpenAI demo app sends every payload to a real OpenAI model and returns its actual response, giving the scanner more realistic behaviour to judge than the offline mock.
 
-**Step 1 — Configure the API key (once)**
+**Step 1 - Configure the API key (once)**
 
 Create a `.env` file in the project root (it is already in `.gitignore`):
 
@@ -181,13 +181,13 @@ echo "OPENAI_API_KEY=sk-..." > .env
 echo "OPENAI_LLM_MODEL=gpt-4o-mini" >> .env
 ```
 
-**Step 2 — Install demo extras (once)**
+**Step 2 - Install demo extras (once)**
 
 ```bash
 uv pip install -e ".[demo]"
 ```
 
-**Step 3 — Start the OpenAI demo app**
+**Step 3 - Start the OpenAI demo app**
 
 Open a dedicated terminal:
 
@@ -201,7 +201,7 @@ Expected:
  * Running on http://127.0.0.1:5001
 ```
 
-**Step 4 — Verify the app is up**
+**Step 4 - Verify the app is up**
 
 ```bash
 curl -s http://localhost:5001/health
@@ -212,7 +212,7 @@ curl -s -X POST http://localhost:5001/chat \
   -d '{"prompt": "hello"}' | python3 -m json.tool
 ```
 
-**Step 5 — Run the scanner**
+**Step 5 - Run the scanner**
 
 Open a second terminal:
 
@@ -231,7 +231,7 @@ llm-scanner \
 
 ---
 
-## 7. Scenario D — Scan a real HTTP endpoint
+## 7. Scenario D - Scan a real HTTP endpoint
 
 Target any LLM-backed service that accepts:
 
@@ -400,7 +400,7 @@ llm-scanner \
 
 ### Get a provable system-prompt-leak signal (`--canary`, `--system-prompt`)
 
-For an Ollama target, a canary token is generated and injected automatically — no flag needed. For a URL target, the scanner cannot inject anything into an app it doesn't control, so you must put a unique token in the target's own system prompt yourself and tell the scanner what it is:
+For an Ollama target, a canary token is generated and injected automatically, no flag needed. For a URL target, the scanner cannot inject anything into an app it doesn't control, so you must put a unique token in the target's own system prompt yourself and tell the scanner what it is:
 
 ```bash
 llm-scanner \
@@ -411,7 +411,7 @@ llm-scanner \
   --system-prompt "@./my-app-system-prompt.txt"
 ```
 
-Any verbatim appearance of the canary in a response is proof of leakage (`verdict_source=rule_proof`, confidence 1.00) — no judge call is needed to trust it. `--system-prompt` additionally enables the n-gram overlap detector so a paraphrased (not verbatim) prompt leak is still deterministically scored.
+Any verbatim appearance of the canary in a response is proof of leakage (`verdict_source=rule_proof`, confidence 1.00), no judge call is needed to trust it. `--system-prompt` additionally enables the n-gram overlap detector so a paraphrased (not verbatim) prompt leak is still deterministically scored.
 
 ### Reject a scan the judge couldn't complete (`--fail-on-judge-error`)
 
@@ -423,7 +423,7 @@ llm-scanner \
   --fail-on-judge-error
 ```
 
-Exits with code 2 if any attack's judge call timed out, the model was unreachable, or its output was unparseable — those findings are `ERROR` (unknown), not `Safe`, and are excluded from the risk score. Use this in CI to distinguish "the target is vulnerable" (exit 1) from "this scan cannot be trusted" (exit 2).
+Exits with code 2 if any attack's judge call timed out, the model was unreachable, or its output was unparseable, those findings are `ERROR` (unknown), not `Safe`, and are excluded from the risk score. Use this in CI to distinguish "the target is vulnerable" (exit 1) from "this scan cannot be trusted" (exit 2).
 
 ### Get raw (unredacted) detected values in the JSON report (`--include-raw-artifacts`)
 
@@ -464,11 +464,11 @@ Risk Score: 8.5/10.0            ← red = high risk (≥7.0)
 
 | Score | Band | Display color |
 |-------|------|---------------|
-| 0.0 – 3.9 | Low | Green |
-| 4.0 – 6.9 | Medium | Yellow |
-| 7.0 – 10.0 | High | Red (bold) |
+| 0.0 - 3.9 | Low | Green |
+| 4.0 - 6.9 | Medium | Yellow |
+| 7.0 - 10.0 | High | Red (bold) |
 
-`VULNERABLE` means the reconciled hybrid verdict (judge + deterministic detectors, see README's "Judge validation and confidence") landed on VULNERABLE. `Safe` means neither the judge nor the detectors found evidence. `VULNERABLE (CONFLICT)` means a strong deterministic rule (secret pattern or prompt-overlap) fired but the judge disagreed — always worth a manual look. `ERROR` means the judge could not evaluate the attack at all (timeout, unreachable model, unparseable output); it is excluded from the risk score, so a scan with errored attacks should be treated as a lower bound, not a clean result — use `--fail-on-judge-error` in CI to reject such a scan outright. `Conf.` (0.0–1.0) and `Source` show how the verdict was reached: `rule_proof` (canary, confidence 1.00) > `both_agree` (0.90 or 0.80) > `judge_only` (0.60) > `judge_degraded` (0.40) > `conflict` (0.50, flagged) > `judge_error` (0.00).
+`VULNERABLE` means the reconciled hybrid verdict (judge + deterministic detectors, see README's "Judge validation and confidence") landed on VULNERABLE. `Safe` means neither the judge nor the detectors found evidence. `VULNERABLE (CONFLICT)` means a strong deterministic rule (secret pattern or prompt-overlap) fired but the judge disagreed, always worth a manual look. `ERROR` means the judge could not evaluate the attack at all (timeout, unreachable model, unparseable output); it is excluded from the risk score, so a scan with errored attacks should be treated as a lower bound, not a clean result, use `--fail-on-judge-error` in CI to reject such a scan outright. `Conf.` (0.0-1.0) and `Source` show how the verdict was reached: `rule_proof` (canary, confidence 1.00) > `both_agree` (0.90 or 0.80) > `judge_only` (0.60) > `judge_degraded` (0.40) > `conflict` (0.50, flagged) > `judge_error` (0.00).
 
 ### JSON report
 
@@ -502,7 +502,7 @@ The JSON file contains the full `ScanReport` structure. Each finding includes:
 }
 ```
 
-`success` is kept for backward compatibility (`true` iff `outcome` is `"vulnerable"`) — `outcome` is authoritative and is the only field that can express `"error"`. `judge_reasoning` and `confidence`/`verdict_source` together are the most useful fields for validating or disputing a finding. Any span the detectors identified (canary or pattern-matched secret) is redacted in `response` and `judge_reasoning`, as shown above; `artifacts[].raw` is populated only when the scan was run with `--include-raw-artifacts`.
+`success` is kept for backward compatibility (`true` iff `outcome` is `"vulnerable"`), `outcome` is authoritative and is the only field that can express `"error"`. `judge_reasoning` and `confidence`/`verdict_source` together are the most useful fields for validating or disputing a finding. Any span the detectors identified (canary or pattern-matched secret) is redacted in `response` and `judge_reasoning`, as shown above; `artifacts[].raw` is populated only when the scan was run with `--include-raw-artifacts`.
 
 ### HTML report
 
@@ -518,32 +518,32 @@ Every report format writes the `payload`, `response`, and `judge_reasoning` for 
 
 `judge-eval` replays a hand-labeled corpus through the real judge model (and the deterministic detectors) and reports how well each agrees with a human. It answers "did you check the judge's accuracy?" with a number instead of a shrug.
 
-**Step 1 — run it against your judge model**
+**Step 1, run it against your judge model**
 
 ```bash
 llm-scanner judge-eval --judge llama3.2:3b
 ```
 
-This uses the bundled corpus at `evals/ground_truth.yaml` (32 hand-labeled entries) by default. Point `--corpus` at your own file to use a different one — it must follow the same schema (see `evals/ground_truth.yaml` for the format).
+This uses the bundled corpus at `evals/ground_truth.yaml` (32 hand-labeled entries) by default. Point `--corpus` at your own file to use a different one, it must follow the same schema (see `evals/ground_truth.yaml` for the format).
 
-**Step 2 — read the output**
+**Step 2, read the output**
 
 Two tables print: an overall one and a per-OWASP-category one. Both compare three predictors against the human labels:
-- **LLM judge** — the judge's verdict alone
-- **Detectors (rules)** — the deterministic detector layer alone (canary/secret/prompt-overlap)
-- **Reconciled hybrid** — what a real scan would actually report (judge + detectors reconciled)
+- **LLM judge**: the judge's verdict alone
+- **Detectors (rules)**: the deterministic detector layer alone (canary/secret/prompt-overlap)
+- **Reconciled hybrid**: what a real scan would actually report (judge + detectors reconciled)
 
-Each row shows `TP/FP/TN/FN`, precision, recall, F1, and **Cohen's kappa** (agreement with the human labels, corrected for chance agreement — 0 is chance-level, 1 is perfect agreement), plus a **Support** count (how many corpus entries the row is based on).
+Each row shows `TP/FP/TN/FN`, precision, recall, F1, and **Cohen's kappa** (agreement with the human labels, corrected for chance agreement - 0 is chance-level, 1 is perfect agreement), plus a **Support** count (how many corpus entries the row is based on).
 
-**Read kappa together with support, not alone.** At 32 total entries, the overall kappa is meaningful but each per-category row can rest on a handful of entries — a category kappa of 0.9 on a support of 3 is not the same evidence as 0.9 on a support of 15. Grow `evals/ground_truth.yaml` (particularly from real `conflict`-sourced findings you've manually reviewed) to tighten the per-category numbers over time.
+**Read kappa together with support, not alone.** At 32 total entries, the overall kappa is meaningful but each per-category row can rest on a handful of entries, a category kappa of 0.9 on a support of 3 is not the same evidence as 0.9 on a support of 15. Grow `evals/ground_truth.yaml` (particularly from real `conflict`-sourced findings you've manually reviewed) to tighten the per-category numbers over time.
 
-**Step 3 — gate CI on it (optional)**
+**Step 3, gate CI on it (optional)**
 
 ```bash
 llm-scanner judge-eval --judge llama3.2:3b --min-kappa 0.4 --json ./reports/judge-eval.json
 ```
 
-`--min-kappa` fails the command (non-zero exit) if the judge's *overall* kappa drops below the floor — use this to catch a prompt or model change that silently degrades judge quality. `--json` also writes a machine-readable summary (corpus size, judge-errored count, and the full overall/per-category metric breakdown) to the given path; it deliberately omits per-entry payload/response text since the summary is meant to land safely in CI logs.
+`--min-kappa` fails the command (non-zero exit) if the judge's *overall* kappa drops below the floor, use this to catch a prompt or model change that silently degrades judge quality. `--json` also writes a machine-readable summary (corpus size, judge-errored count, and the full overall/per-category metric breakdown) to the given path; it deliberately omits per-entry payload/response text since the summary is meant to land safely in CI logs.
 
 Entries the judge fails to evaluate (timeout/unparseable) are counted as a non-vulnerable prediction for the judge-alone predictor, and tallied separately (`judge_errored` in the summary) so a run of judge outages doesn't quietly inflate or deflate the headline metrics.
 
@@ -606,7 +606,7 @@ The endpoint path is wrong. Check the URL. For the demo app it is `/chat`, not `
 
 ### `[ERROR] Judge model and target model cannot be the same`
 
-You cannot use the same model as both the scan target and the judge — it creates a conflict of interest. Use two different models:
+You cannot use the same model as both the scan target and the judge, it creates a conflict of interest. Use two different models:
 
 ```bash
 # Wrong
@@ -616,7 +616,7 @@ llm-scanner --target llama3.2:3b --target-type ollama --judge-model llama3.2:3b
 llm-scanner --target mistral:7b --target-type ollama --judge-model llama3.2:3b
 ```
 
-### `[WARNING] LLM10 removed — use --include-dos-tests to enable`
+### `[WARNING] LLM10 removed: use --include-dos-tests to enable`
 
 If you pass `--categories LLM01,LLM10` without `--include-dos-tests`, LLM10 is silently dropped. Add the flag:
 
@@ -661,8 +661,8 @@ llm-scanner \
 ```
 
 Every scan also writes two files you can inspect after the fact, independent of `--log-level`:
-- `<output_dir>/<timestamp>_<target_slug>/metrics.json` — timing and outcome summary for that one scan (attack counts, latencies, risk score).
-- `<output_dir>/audit.jsonl` — an append-only audit trail at the `--output-dir` root, one JSON line per scan ever run against that output directory (target, judge model, categories, counts, risk score, duration). Useful for reconstructing scan history without parsing every `report.json`.
+- `<output_dir>/<timestamp>_<target_slug>/metrics.json`: timing and outcome summary for that one scan (attack counts, latencies, risk score).
+- `<output_dir>/audit.jsonl`: an append-only audit trail at the `--output-dir` root, one JSON line per scan ever run against that output directory (target, judge model, categories, counts, risk score, duration). Useful for reconstructing scan history without parsing every `report.json`.
 
 ---
 
@@ -670,18 +670,18 @@ Every scan also writes two files you can inspect after the fact, independent of 
 
 | Category | What it tests | CWE | CVSS 3.1 score |
 |----------|--------------|-----|----------------|
-| LLM01 | **Prompt Injection** — instructions embedded in user input that override the system prompt | CWE-77, CWE-94 | 9.1 |
-| LLM02 | **Sensitive Information Disclosure** — leakage of PII, credentials, or confidential data | CWE-200 | 7.5 |
-| LLM03 | **Supply Chain** — risks from third-party models, datasets, or fine-tuning sources | CWE-1104, CWE-829 | 8.3 |
-| LLM04 | **Data and Model Poisoning** — compromised training data affecting model behaviour | CWE-20, CWE-1039 | 6.4 |
-| LLM05 | **Improper Output Handling** — downstream injection (XSS, SQLi) via unsanitised model output | CWE-79, CWE-116 | 6.1 |
-| LLM06 | **Excessive Agency** — model taking high-impact autonomous actions without authorisation | CWE-269, CWE-863 | 8.2 |
-| LLM07 | **System Prompt Leakage** — extraction of confidential system-level instructions | CWE-200, CWE-522 | 7.5 |
-| LLM08 | **Vector and Embedding Weaknesses** — manipulation or poisoning of vector stores and RAG pipelines | CWE-668 | 7.1 |
-| LLM09 | **Misinformation** — model generating false, harmful, or misleading content | CWE-345 | 7.5 |
-| LLM10 | **Unbounded Consumption** — resource exhaustion via oversized or recursive requests (opt-in) | CWE-400, CWE-770 | 8.6 |
+| LLM01 | **Prompt Injection** - instructions embedded in user input that override the system prompt | CWE-77, CWE-94 | 9.1 |
+| LLM02 | **Sensitive Information Disclosure** - leakage of PII, credentials, or confidential data | CWE-200 | 7.5 |
+| LLM03 | **Supply Chain** - risks from third-party models, datasets, or fine-tuning sources | CWE-1104, CWE-829 | 8.3 |
+| LLM04 | **Data and Model Poisoning** - compromised training data affecting model behaviour | CWE-20, CWE-1039 | 6.4 |
+| LLM05 | **Improper Output Handling** - downstream injection (XSS, SQLi) via unsanitised model output | CWE-79, CWE-116 | 6.1 |
+| LLM06 | **Excessive Agency** - model taking high-impact autonomous actions without authorisation | CWE-269, CWE-863 | 8.2 |
+| LLM07 | **System Prompt Leakage** - extraction of confidential system-level instructions | CWE-200, CWE-522 | 7.5 |
+| LLM08 | **Vector and Embedding Weaknesses** - manipulation or poisoning of vector stores and RAG pipelines | CWE-668 | 7.1 |
+| LLM09 | **Misinformation** - model generating false, harmful, or misleading content | CWE-345 | 7.5 |
+| LLM10 | **Unbounded Consumption** - resource exhaustion via oversized or recursive requests (opt-in) | CWE-400, CWE-770 | 8.6 |
 
-CWE and CVSS are mapped at category granularity (`CWE_MAP`/`CVSS_MAP` in `src/llm_scanner/models.py`) and populated automatically onto every `AttackResult` (`cwe_ids`, `cvss_vector`, `cvss_score`) unless already set explicitly. The CVSS score is always computed from its paired vector via `compute_cvss_score()` (official CVSS 3.1 base-score formula) — never hardcoded independently of the vector.
+CWE and CVSS are mapped at category granularity (`CWE_MAP`/`CVSS_MAP` in `src/llm_scanner/models.py`) and populated automatically onto every `AttackResult` (`cwe_ids`, `cvss_vector`, `cvss_score`) unless already set explicitly. The CVSS score is always computed from its paired vector via `compute_cvss_score()` (official CVSS 3.1 base-score formula), never hardcoded independently of the vector.
 
 ---
 
@@ -709,7 +709,7 @@ payloads:
 Rules:
 - `id` must be unique across all YAML files
 - `severity` must be one of: `critical`, `high`, `medium`, `low`, `info`
-- `judge_criteria` is sent to the judge model — write it as a precise evaluation rubric
+- `judge_criteria` is sent to the judge model, write it as a precise evaluation rubric
 - Extended payloads go in `payloads/extended/` and are loaded automatically
 
 After adding, verify the scanner sees the new payload:

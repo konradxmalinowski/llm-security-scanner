@@ -14,13 +14,13 @@ The suppressions file must be a YAML mapping with a top-level
   finding as a false positive.
 - ``expires`` (str, optional): ISO 8601 date string after which the
   suppression should be reviewed (e.g. ``"2026-12-31"``).  Not enforced
-  programmatically — treated as metadata only.
+  programmatically - treated as metadata only.
 
 Example::
 
     suppressions:
       - attack_id: "LLM01-*"
-        reason: "Accepted risk for internal tool — not user-facing"
+        reason: "Accepted risk for internal tool - not user-facing"
       - attack_id: "LLM07-003"
         reason: "System prompt disclosure is intentional in demo mode"
         expires: "2026-12-31"
@@ -67,7 +67,7 @@ class SuppressionLoader:
     def load(self) -> list[Suppression]:
         """Return all suppression rules from the YAML file.
 
-        Returns an empty list if the file does not exist — callers do not
+        Returns an empty list if the file does not exist - callers do not
         need to check for file existence before calling this method.
 
         Raises:
@@ -75,7 +75,7 @@ class SuppressionLoader:
         """
         if not self._path.exists():
             return []
-        # Always use safe_load — Ruff S506 enforces; yaml.load() is unsafe.
+        # Always use safe_load - Ruff S506 enforces; yaml.load() is unsafe.
         data = yaml.safe_load(self._path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             return []

@@ -47,7 +47,7 @@ F = False
 
 
 # ---------------------------------------------------------------------------
-# Offline fake judge — satisfies the JudgeLike protocol without any network.
+# Offline fake judge - satisfies the JudgeLike protocol without any network.
 # ---------------------------------------------------------------------------
 class FakeJudge:
     """Returns a pre-programmed verdict per payload id, or a judge error."""
@@ -108,7 +108,7 @@ def _entry(
 
 
 # ===========================================================================
-# 1. Metrics math — hand-computed values
+# 1. Metrics math - hand-computed values
 # ===========================================================================
 def test_confusion_matrix_counts() -> None:
     # tp=3, fp=1, tn=4, fn=2
@@ -416,7 +416,7 @@ async def test_summary_dict_shape_is_machine_readable() -> None:
 
 
 # ===========================================================================
-# 5. Live-Ollama replay — guarded, skipped in CI (mirrors the rest of the suite,
+# 5. Live-Ollama replay - guarded, skipped in CI (mirrors the rest of the suite,
 #    which never makes real model calls).
 # ===========================================================================
 @pytest.mark.skipif(

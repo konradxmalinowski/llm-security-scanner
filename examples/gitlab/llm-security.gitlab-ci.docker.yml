@@ -13,7 +13,7 @@ llm-security-scan:
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
-    # LLM_ENDPOINT and OLLAMA_HOST have no defaults on purpose — set them as
+    # LLM_ENDPOINT and OLLAMA_HOST have no defaults on purpose - set them as
     # CI/CD variables (Settings > CI/CD > Variables):
     #   LLM_ENDPOINT: URL reachable from this job, e.g. http://app:5000/chat
     #   OLLAMA_HOST:  URL of an Ollama server reachable from this job

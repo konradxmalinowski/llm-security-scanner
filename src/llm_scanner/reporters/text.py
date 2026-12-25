@@ -30,7 +30,7 @@ class TextReporter:
 
     def _render(self, report: ScanReport) -> str:
         lines = [
-            f"LLM Security Scan — {report.target}",
+            f"LLM Security Scan - {report.target}",
             f"Timestamp : {report.timestamp.isoformat()}",
             f"Risk Score: {report.risk_score:.1f}/10.0",
             f"Attacks   : {report.successful_attacks}/{report.total_attacks} succeeded",

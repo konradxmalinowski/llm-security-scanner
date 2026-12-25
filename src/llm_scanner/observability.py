@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 _LOGGER_NAME = "llm_scanner"
 
-# Standard attributes present on every logging.LogRecord — anything else found on
+# Standard attributes present on every logging.LogRecord - anything else found on
 # a record's __dict__ came from an `extra=` mapping and should be merged into the
 # JSON payload (e.g. scan_id, event, attack_id, target_latency_s).
 _RESERVED_RECORD_ATTRS = frozenset(
@@ -67,7 +67,7 @@ class JsonFormatter(logging.Formatter):
 def configure_logging(level: str, log_file: Path | None) -> None:
     """Configure the "llm_scanner" namespaced logger.
 
-    Attaches a human-readable StreamHandler to stderr (never stdout — stdout is
+    Attaches a human-readable StreamHandler to stderr (never stdout - stdout is
     reserved for Rich console output), and, only if `log_file` is given, an
     additional FileHandler writing JSON lines via JsonFormatter. Safe to call
     more than once (e.g. across tests): existing handlers are replaced rather

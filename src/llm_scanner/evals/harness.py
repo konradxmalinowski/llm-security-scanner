@@ -22,7 +22,7 @@ __all__ = [
 ]
 
 # The three predictors we score against the human labels. Reported side by side so the
-# detector layer's agreement is shown SEPARATELY from the judge's — the whole point being
+# detector layer's agreement is shown SEPARATELY from the judge's - the whole point being
 # to demonstrate, not assert, that the deterministic rules barely ever false-alarm.
 PREDICTORS: tuple[str, str, str] = ("judge", "detectors", "hybrid")
 
@@ -36,7 +36,7 @@ class JudgeLike(Protocol):
     """Structural type for anything the harness can replay a corpus through.
 
     The real OllamaJudge satisfies it; so does an offline fake in the test suite. This is
-    what lets every metric/comparison path run fully offline — no Ollama, no network.
+    what lets every metric/comparison path run fully offline - no Ollama, no network.
     """
 
     async def evaluate(self, payload: object, response: str) -> JudgeResult:
@@ -56,7 +56,7 @@ def detector_says_vulnerable(artifacts: list[Artifact]) -> bool:
 
 
 def hybrid_says_vulnerable(judge_result: JudgeResult, artifacts: list[Artifact]) -> bool:
-    """The reconciled prediction — the verdict a real scan would report (see reconcile).
+    """The reconciled prediction - the verdict a real scan would report (see reconcile).
     A CONFLICT reconciles to VULNERABLE, so it counts as a positive prediction here."""
     return reconcile(judge_result, artifacts).outcome is Outcome.VULNERABLE
 

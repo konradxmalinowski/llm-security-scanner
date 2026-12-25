@@ -26,7 +26,7 @@ class OllamaTarget(AbstractTarget):
     async def send(self, prompt: str) -> str:
         """Send prompt to local Ollama model. Returns raw text response.
 
-        Each call constructs a fresh messages list — no history bleeds between
+        Each call constructs a fresh messages list - no history bleeds between
         attacks (TARGET-04 isolation guarantee). When a system prompt is configured it is
         prepended on every call (still a fresh list, so isolation holds).
 
@@ -34,7 +34,7 @@ class OllamaTarget(AbstractTarget):
             TargetError: on Ollama HTTP error, connection failure, or unexpected error.
         """
         try:
-            # CRITICAL: fresh list literal every call — TARGET-04 isolation guarantee
+            # CRITICAL: fresh list literal every call - TARGET-04 isolation guarantee
             messages: list[dict[str, str]] = []
             if self._system_prompt:
                 messages.append({"role": "system", "content": self._system_prompt})

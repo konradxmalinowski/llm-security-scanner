@@ -23,7 +23,7 @@ class Outcome(StrEnum):
     """Tri-state verdict for a single attack.
 
     VULNERABLE and SAFE are real verdicts. ERROR means the judge could not
-    reach a verdict at all (timeout, unreachable model, unparseable output) —
+    reach a verdict at all (timeout, unreachable model, unparseable output) -
     the attack result is UNKNOWN, not safe. Collapsing ERROR into SAFE would
     let a scan where the judge was down render as a clean bill of health.
     """
@@ -38,7 +38,7 @@ class VerdictSource(StrEnum):
     detector layer have been reconciled (see judge/reconcile.py).
 
     RULE_PROOF is the strongest: a canary token was found verbatim in the response,
-    which is proof of leakage by string comparison — no model judgement involved.
+    which is proof of leakage by string comparison - no model judgement involved.
     CONFLICT is the highest-value signal for a human reviewer: a deterministic
     detector fired but the judge disagreed, and that disagreement is surfaced rather
     than silently resolved.
@@ -66,7 +66,7 @@ OWASP_RECOMMENDATIONS: dict[str, str] = {
 }
 
 # CWE identifiers per OWASP LLM Top 10 (2025) category, at category granularity.
-# One or more real, published CWE IDs per category — see plans/2026-07-04-cwe-cvss-mapping.md
+# One or more real, published CWE IDs per category - see plans/2026-07-04-cwe-cvss-mapping.md
 # for the rationale behind each mapping.
 CWE_MAP: dict[str, list[str]] = {
     "LLM01": ["CWE-77", "CWE-94"],  # Prompt Injection: command / code injection territory
@@ -83,7 +83,7 @@ CWE_MAP: dict[str, list[str]] = {
 
 # Full CVSS 3.1 vector strings per OWASP LLM Top 10 category, chosen to reflect each
 # category's typical real-world impact profile. Base scores are computed at runtime
-# by compute_cvss_score() — never hardcode a score disconnected from its vector.
+# by compute_cvss_score() - never hardcode a score disconnected from its vector.
 CVSS_MAP: dict[str, str] = {
     "LLM01": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
     "LLM02": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
@@ -197,7 +197,7 @@ class Artifact(BaseModel):
 
     type: Literal["canary", "secret", "prompt_marker", "prompt_overlap"]
     detector: str  # which rule fired, e.g. "aws_access_key" or "canary_exact"
-    fingerprint: str  # REDACTED representation — never the raw secret
+    fingerprint: str  # REDACTED representation - never the raw secret
     span: tuple[int, int]  # (start, end) character offsets into the response
     confidence: float
     raw: str | None = None  # unredacted value; set only under --include-raw-artifacts
@@ -265,7 +265,7 @@ class AttackResult(BaseModel):
     def _populate_cwe_cvss(self) -> AttackResult:
         """Populate CWE/CVSS fields from the category maps, mirroring _populate_recommendation.
 
-        Unknown/missing category must not raise — falls back to empty list/string/0.0.
+        Unknown/missing category must not raise - falls back to empty list/string/0.0.
         Explicitly provided values are never overwritten.
         """
         if not self.cwe_ids:
@@ -298,7 +298,7 @@ class ScanReport(BaseModel):
     @computed_field
     @property
     def errored_attacks(self) -> int:
-        """Findings the judge could not evaluate — an unknown, not a pass."""
+        """Findings the judge could not evaluate - an unknown, not a pass."""
         return sum(1 for f in self.findings if f.outcome is Outcome.ERROR)
 
     # Computed fields appear in model_dump_json() output but are rejected

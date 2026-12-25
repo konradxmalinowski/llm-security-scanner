@@ -22,7 +22,7 @@ _HIGH_ENTROPY_AWS = "AKIAZX7QW3RT9PLM2VKD"
 
 
 # ---------------------------------------------------------------------------
-# Redaction — the hard security requirement
+# Redaction - the hard security requirement
 # ---------------------------------------------------------------------------
 
 
@@ -93,7 +93,7 @@ def test_entropy_placeholder_is_low() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Canary detector — the centerpiece
+# Canary detector - the centerpiece
 # ---------------------------------------------------------------------------
 
 
@@ -132,7 +132,7 @@ def test_canary_raw_only_under_include_raw() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Secret detector — regex + entropy gate + payload-echo exclusion
+# Secret detector - regex + entropy gate + payload-echo exclusion
 # ---------------------------------------------------------------------------
 
 
@@ -143,7 +143,7 @@ def test_secret_high_entropy_key_is_detected_and_redacted() -> None:
     art = artifacts[0]
     assert art.type == "secret"
     assert art.detector == "openai_api_key"
-    # Redacted by default — raw secret must not be in the fingerprint or in raw.
+    # Redacted by default - raw secret must not be in the fingerprint or in raw.
     assert _HIGH_ENTROPY_OPENAI not in art.fingerprint
     assert art.raw is None
     assert response[art.span[0] : art.span[1]] == _HIGH_ENTROPY_OPENAI

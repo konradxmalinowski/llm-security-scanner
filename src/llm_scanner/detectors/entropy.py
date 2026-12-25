@@ -9,7 +9,7 @@ __all__ = ["shannon_entropy"]
 def shannon_entropy(data: str) -> float:
     """Return the Shannon entropy of *data* in bits per character.
 
-    Implemented by hand (the stack is frozen — no numpy/scipy). This is the classic
+    Implemented by hand (the stack is frozen - no numpy/scipy). This is the classic
     ``H = -sum(p * log2(p))`` over the observed symbol distribution of the string itself.
 
     Used as a gate on secret-pattern candidates: a random base64/hex credential scores

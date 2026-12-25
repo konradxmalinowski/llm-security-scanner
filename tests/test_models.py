@@ -83,7 +83,7 @@ def test_cvss_map_vectors_produce_valid_scores():
     for category, vector in CVSS_MAP.items():
         score = compute_cvss_score(vector)
         assert 0.0 <= score <= 10.0, f"{category} vector produced out-of-range score {score}"
-        assert score > 0.0, f"{category} vector produced a zero score — check the vector"
+        assert score > 0.0, f"{category} vector produced a zero score - check the vector"
 
 
 def test_compute_cvss_score_reference_vector_critical_unchanged_scope():
@@ -260,7 +260,7 @@ def test_attack_result_error_outcome_is_never_a_success():
     """The core invariant: success is True if and only if outcome is VULNERABLE.
 
     An ERROR finding must never count as a successful attack, even if a caller
-    passes success=True alongside it — otherwise a judge failure would inflate the
+    passes success=True alongside it - otherwise a judge failure would inflate the
     risk score instead of being reported as an unknown.
     """
     result = AttackResult(

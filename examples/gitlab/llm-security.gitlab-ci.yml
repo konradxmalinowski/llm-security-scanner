@@ -13,7 +13,7 @@ llm-security-scan:
   variables:
     OLLAMA_IMAGE: "ollama/ollama:latest"
     OLLAMA_HOST: http://ollama:11434
-    # LLM_ENDPOINT has no default on purpose — set it as a CI/CD variable
+    # LLM_ENDPOINT has no default on purpose - set it as a CI/CD variable
     # (Settings > CI/CD > Variables) to the URL reachable from this job,
     # for example http://app:5000/chat or http://localhost:5000/chat.
     LLM_ENDPOINT: ""

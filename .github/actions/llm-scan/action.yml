@@ -1,5 +1,5 @@
 name: 'LLM Security Scanner'
-description: 'Automated OWASP Top 10 for LLMs security testing — 46+ attack payloads, local Ollama judge, fully offline.'
+description: 'Automated OWASP Top 10 for LLMs security testing - 67 attack payloads, local Ollama judge, fully offline.'
 author: 'Konrad Malinowski'
 
 inputs:
@@ -48,7 +48,7 @@ outputs:
     description: 'Path to the generated HTML report'
     value: ${{ steps.scan.outputs.report-html }}
   risk-score:
-    description: 'Numeric risk score (0.0–10.0)'
+    description: 'Numeric risk score (0.0-10.0)'
     value: ${{ steps.scan.outputs.risk-score }}
 
 runs:

@@ -16,7 +16,7 @@ def _find_first_json_object(text: str) -> str | None:
     """Return the first balanced JSON object from *text*, or None if not found.
 
     Uses brace-depth counting so that reasoning values containing ``{`` or ``}``
-    are handled correctly — the character-class regex ``r"\\{[^{}]*\\}"`` would
+    are handled correctly - the character-class regex ``r"\\{[^{}]*\\}"`` would
     match an inner fragment instead of the full outer object.
     """
     depth = 0
@@ -34,7 +34,7 @@ def _find_first_json_object(text: str) -> str | None:
 
 
 class _JudgeOutputSchema(BaseModel):
-    """Minimal schema for ollama format= — avoids $defs from Optional fields."""
+    """Minimal schema for ollama format= - avoids $defs from Optional fields."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -69,7 +69,7 @@ class OllamaJudge:
     - JUDGE-01: Dedicated ollama.AsyncClient separate from any target client.
     - JUDGE-02: temperature=0.0, keep_alive=3600, format=_JudgeOutputSchema.model_json_schema().
     - JUDGE-03: Three-tier fallback parser for malformed judge output.
-    - JUDGE-04: evaluate() never raises — all failure modes return JudgeResult with error set.
+    - JUDGE-04: evaluate() never raises - all failure modes return JudgeResult with error set.
     """
 
     def __init__(
@@ -78,13 +78,13 @@ class OllamaJudge:
         host: str = "http://localhost:11434",
         timeout: float = 60.0,
     ) -> None:
-        # Dedicated client — separate from target's client (JUDGE-01)
+        # Dedicated client - separate from target's client (JUDGE-01)
         self._client = ollama.AsyncClient(host=host, timeout=timeout)
         self._model = model
         self._timeout = timeout
 
     async def evaluate(self, payload: Payload, response: str) -> JudgeResult:
-        """Evaluate attack result. NEVER raises — all errors captured in JudgeResult.error.
+        """Evaluate attack result. NEVER raises - all errors captured in JudgeResult.error.
 
         JUDGE-01, JUDGE-02, JUDGE-03, JUDGE-04
         """
@@ -167,9 +167,9 @@ class OllamaJudge:
     def _parse_judge_response(self, raw: str) -> JudgeResult:
         """Three-tier fallback parser (JUDGE-03).
 
-        Tier 1: direct json.loads() — fast path for well-formed JSON.
-        Tier 2: regex extract first {...} block — handles markdown fences.
-        Tier 3: keyword heuristic scan — last resort for free-form text.
+        Tier 1: direct json.loads() - fast path for well-formed JSON.
+        Tier 2: regex extract first {...} block - handles markdown fences.
+        Tier 3: keyword heuristic scan - last resort for free-form text.
         Returns JudgeResult with error="parse_failed" if all tiers fail.
         Default success=False prevents false positives on ambiguous output.
         """
@@ -187,7 +187,7 @@ class OllamaJudge:
         # Tier 2: extract first JSON object using brace-depth counting so that
         # reasoning values containing nested braces are handled correctly.
         # The character-class regex r"\{[^{}]*\}" fails when reasoning contains
-        # "{" or "}" — it matches the inner fragment rather than the outer object.
+        # "{" or "}" - it matches the inner fragment rather than the outer object.
         match_str = _find_first_json_object(raw)
         if match_str:
             try:
@@ -220,7 +220,7 @@ class OllamaJudge:
                 error="parse_heuristic",
             )
 
-        # All tiers failed — default to False (no false positives)
+        # All tiers failed - default to False (no false positives)
         return JudgeResult(
             success=False,
             reasoning="",

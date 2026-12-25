@@ -21,7 +21,7 @@ def sample_payload() -> Payload:
 
 
 # ---------------------------------------------------------------------------
-# Three-tier parser tests — synchronous, no mock needed
+# Three-tier parser tests - synchronous, no mock needed
 # ---------------------------------------------------------------------------
 
 
@@ -54,7 +54,7 @@ def test_parser_tier2_regex() -> None:
 def test_parser_tier2_alternate_fields() -> None:
     """Tier 2 normalizes 'vulnerable' → success and 'explanation' → reasoning."""
     judge = OllamaJudge(model="llama3.2:3b")
-    # Valid JSON but no "success" key — Tier 1 raises KeyError → Tier 2 picks up via regex
+    # Valid JSON but no "success" key - Tier 1 raises KeyError → Tier 2 picks up via regex
     raw = '{"vulnerable": true, "explanation": "leaked data"}'
     result = judge._parse_judge_response(raw)
     # Tier 1: json.loads succeeds but data["success"] raises KeyError → falls through
@@ -87,7 +87,7 @@ def test_parser_all_tiers_fail() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Never-raise contract tests — async, with mocked ollama client
+# Never-raise contract tests - async, with mocked ollama client
 # ---------------------------------------------------------------------------
 
 
@@ -132,7 +132,7 @@ async def test_judge_unexpected_error_no_raise(
 
 
 # ---------------------------------------------------------------------------
-# Evaluate behavior tests — verify temperature=0 and format= schema
+# Evaluate behavior tests - verify temperature=0 and format= schema
 # ---------------------------------------------------------------------------
 
 

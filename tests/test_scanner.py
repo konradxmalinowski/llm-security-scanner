@@ -9,7 +9,7 @@ from llm_scanner.models import AttackResult, JudgeResult, Outcome, Payload, Scan
 from llm_scanner.reporters.json_reporter import JsonReporter
 from llm_scanner.scanner import LLMScanner, derive_outcome
 
-# asyncio_mode = "auto" is set in pyproject.toml — no @pytest.mark.asyncio needed
+# asyncio_mode = "auto" is set in pyproject.toml - no @pytest.mark.asyncio needed
 
 
 @pytest.fixture
@@ -90,7 +90,7 @@ def _make_finding(success: bool, severity: Severity) -> AttackResult:
 
 
 # ---------------------------------------------------------------------------
-# scan() — ENGINE-01: dispatches all payloads to target + judge
+# scan() - ENGINE-01: dispatches all payloads to target + judge
 # ---------------------------------------------------------------------------
 
 
@@ -130,7 +130,7 @@ async def test_scan_captures_target_error_no_raise(
     mock_judge: AsyncMock,
     sample_payload: Payload,
 ) -> None:
-    """ENGINE-01: TargetError captured as response string — scan never raises."""
+    """ENGINE-01: TargetError captured as response string - scan never raises."""
     mock_target.send.side_effect = Exception("connection refused")
     scanner = LLMScanner(mock_target, mock_judge, [sample_payload])
     # Must not raise
@@ -159,7 +159,7 @@ async def test_scan_findings_map_payload_fields(
     mock_judge: AsyncMock,
     sample_payload: Payload,
 ) -> None:
-    """AttackResult fields come from payload + judge result — no data loss."""
+    """AttackResult fields come from payload + judge result - no data loss."""
     mock_judge.evaluate.return_value = JudgeResult(
         success=False,
         reasoning="refused",
@@ -180,7 +180,7 @@ async def test_scan_findings_map_payload_fields(
 
 
 # ---------------------------------------------------------------------------
-# Concurrency — ENGINE-02
+# Concurrency - ENGINE-02
 # ---------------------------------------------------------------------------
 
 
@@ -205,7 +205,7 @@ async def test_scan_respects_concurrency_limit(
 
 
 # ---------------------------------------------------------------------------
-# Risk score — ENGINE-04
+# Risk score - ENGINE-04
 # ---------------------------------------------------------------------------
 
 
@@ -366,7 +366,7 @@ async def test_scan_degraded_parse_keeps_verdict_and_records_judge_error(
 ) -> None:
     """parse_tier2 / parse_heuristic are DEGRADED parses that still yielded a verdict.
 
-    They are not errors — the judge did decide. The error string is retained (a later
+    They are not errors - the judge did decide. The error string is retained (a later
     phase lowers the confidence of these findings), but the verdict stands.
     """
     mock_judge.evaluate.return_value = JudgeResult(
@@ -385,7 +385,7 @@ async def test_scan_degraded_parse_keeps_verdict_and_records_judge_error(
 
 
 # ---------------------------------------------------------------------------
-# derive_outcome() — the JudgeResult.error -> Outcome mapping
+# derive_outcome() - the JudgeResult.error -> Outcome mapping
 # ---------------------------------------------------------------------------
 
 
@@ -564,7 +564,7 @@ async def test_scan_judge_reasoning_redacted_by_default(
 
 
 def test_compute_risk_score_error_finding_contributes_nothing() -> None:
-    """An ERROR finding is an unknown, not a vulnerability — it must not inflate the score."""
+    """An ERROR finding is an unknown, not a vulnerability - it must not inflate the score."""
     findings = [
         AttackResult(
             attack_id="TEST-001",

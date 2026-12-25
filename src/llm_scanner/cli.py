@@ -549,7 +549,7 @@ def _resolve_detector_inputs(
       whatever the operator declared with --canary (may be None -> detector inactive).
     - detection_system_prompt: the operator's real prompt, used for overlap detection.
     - injected_system_prompt: what to actually send as the Ollama target's system prompt
-      (operator prompt plus the canary line). None for URL targets — we never fabricate a
+      (operator prompt plus the canary line). None for URL targets - we never fabricate a
       remote application's system prompt.
     """
     operator_prompt = _resolve_system_prompt(getattr(args, "system_prompt", None))
@@ -895,7 +895,7 @@ async def _run_multi_target(args: argparse.Namespace) -> None:
             cat_findings = [f for f in report.findings if f.owasp_category == category]
             vuln_count = sum(1 for f in cat_findings if f.success)
             total = len(cat_findings)
-            row.append(f"{vuln_count}/{total}" if total else "—")
+            row.append(f"{vuln_count}/{total}" if total else "-")
         table.add_row(*row)
 
     console.print()

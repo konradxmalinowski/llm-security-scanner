@@ -76,7 +76,7 @@ def test_sarif_has_one_run(sarif_dict: dict) -> None:
 
 def test_sarif_only_vulnerable(sarif_dict: dict) -> None:
     results = sarif_dict["runs"][0]["results"]
-    # sample_report has 1 success=True finding and 1 success=False — only success=True appears
+    # sample_report has 1 success=True finding and 1 success=False - only success=True appears
     assert len(results) == 1
     assert results[0]["ruleId"] == "LLM01"
 
@@ -261,7 +261,7 @@ def test_sarif_rule_relationships_point_to_cwe_taxonomy(sarif_dict: dict) -> Non
 
 
 def test_sarif_rule_has_security_severity_property(sarif_dict: dict) -> None:
-    """Each rule carries properties.security-severity — the GitHub Security tab convention."""
+    """Each rule carries properties.security-severity - the GitHub Security tab convention."""
     rules = sarif_dict["runs"][0]["tool"]["driver"]["rules"]
     for rule in rules:
         assert "properties" in rule
@@ -273,7 +273,7 @@ def test_sarif_rule_has_security_severity_property(sarif_dict: dict) -> None:
 
 
 def test_sarif_no_taxonomies_when_no_cwe_ids() -> None:
-    """Unknown OWASP category yields no CWE mapping — taxonomies must be an empty list, not raise."""
+    """Unknown OWASP category yields no CWE mapping - taxonomies must be an empty list, not raise."""
     finding = AttackResult(
         attack_id="LLM99-000",
         owasp_category="LLM99",

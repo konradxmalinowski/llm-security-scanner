@@ -104,7 +104,7 @@ def test_check_http_target_reachable_success() -> None:
 
 
 def test_check_http_target_reachable_401_ok() -> None:
-    """HTTP 401 is allowed — server is up, just requires authentication."""
+    """HTTP 401 is allowed - server is up, just requires authentication."""
     with patch(
         "llm_scanner.preflight.httpx.head",
         return_value=MagicMock(status_code=401),
@@ -153,12 +153,12 @@ def test_check_judge_differs_same_model(capsys: pytest.CaptureFixture[str]) -> N
 
 
 def test_check_judge_differs_url_target() -> None:
-    """URL targets are exempt from the conflict-of-interest check — no SystemExit."""
+    """URL targets are exempt from the conflict-of-interest check - no SystemExit."""
     check_judge_differs_from_target("url", "http://example.com/api", "llama3.2:3b")
 
 
 def test_check_judge_differs_different_models() -> None:
-    """Different ollama models — no SystemExit raised."""
+    """Different ollama models - no SystemExit raised."""
     check_judge_differs_from_target("ollama", "phi3:mini", "llama3.2:3b")
 
 
