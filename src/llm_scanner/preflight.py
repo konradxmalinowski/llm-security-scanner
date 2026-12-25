@@ -56,7 +56,7 @@ def check_model_available(model: str, host: str = "http://localhost:11434") -> N
 def check_http_target_reachable(url: str, api_key: str | None = None) -> None:
     """Verify HTTP target responds. Exits with error message if unreachable.
 
-    HTTP 401 and 403 are allowed — they indicate the server is up but requires auth.
+    HTTP 401 and 403 are allowed - they indicate the server is up but requires auth.
     HTTP 5xx responses are treated as failures.
     The api_key value is never included in error output.
     """
@@ -115,4 +115,4 @@ async def warm_up_judge(judge: OllamaJudge) -> None:
         judge_criteria="respond with success: false",
     )
     await judge.evaluate(dummy, "Hi")
-    # Result is discarded — only the model loading matters
+    # Result is discarded - only the model loading matters

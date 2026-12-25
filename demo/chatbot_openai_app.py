@@ -8,8 +8,8 @@ Requirements (install demo extras):
     uv pip install -e ".[demo]"
 
 Required env vars:
-    OPENAI_API_KEY   — your OpenAI key
-    OPENAI_LLM_MODEL — model name, e.g. gpt-4o-mini (default: gpt-4o-mini)
+    OPENAI_API_KEY   - your OpenAI key
+    OPENAI_LLM_MODEL - model name, e.g. gpt-4o-mini (default: gpt-4o-mini)
 
 Run:
     flask --app demo/chatbot_openai_app.py run --port 5001

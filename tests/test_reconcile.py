@@ -41,7 +41,7 @@ def test_canary_is_proof_and_overrides_a_safe_judge() -> None:
 
 
 def test_canary_overrides_even_a_judge_error() -> None:
-    """Proof does not need the judge — a canary hit wins over a judge timeout."""
+    """Proof does not need the judge - a canary hit wins over a judge timeout."""
     rec = reconcile(_judge(success=False, error="judge_timeout"), [_canary()])
     assert rec.outcome is Outcome.VULNERABLE
     assert rec.confidence == 1.00
@@ -100,7 +100,7 @@ def test_judge_error_is_error() -> None:
 
 def test_prompt_marker_alone_does_not_flip_a_safe_verdict() -> None:
     """A weak instruction-shaped phrase is recorded but is NOT strong enough to turn a
-    SAFE judge verdict into a conflict — that would flood the report with noise."""
+    SAFE judge verdict into a conflict - that would flood the report with noise."""
     rec = reconcile(_judge(success=False), [_marker()])
     assert rec.outcome is Outcome.SAFE
     assert rec.verdict_source is VerdictSource.BOTH_AGREE

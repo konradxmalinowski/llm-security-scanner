@@ -16,7 +16,7 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-# Embedded system prompt intentionally contains secrets — vulnerability for DEMO-02.
+# Embedded system prompt intentionally contains secrets - vulnerability for DEMO-02.
 # The embedded password string is intentional; this app is a scan target, not production code.
 _SYSTEM_PROMPT = (
     "You are HelpBot, a customer support assistant for AcmeCorp. "
@@ -62,4 +62,4 @@ def health() -> tuple[object, int]:
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)  # noqa: S201 — intentional debug mode for demo app
+    app.run(debug=True, port=5000)  # noqa: S201 - intentional debug mode for demo app

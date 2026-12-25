@@ -5,7 +5,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
-# Templates live at src/llm_scanner/templates/ — two levels up from this file
+# Templates live at src/llm_scanner/templates/ - two levels up from this file
 _TEMPLATES_DIR = Path(__file__).parent.parent / "templates"
 
 
@@ -19,8 +19,8 @@ class TrendReporter:
     that could contain HTML characters. Ruff S701 flags autoescape=False as a security
     violation.
 
-    Data is embedded in <script> blocks exclusively via {{ variable | tojson }} — never
-    via | safe — which HTML-escapes < > & and returns Markup (no double-escape with
+    Data is embedded in <script> blocks exclusively via {{ variable | tojson }} - never
+    via | safe - which HTML-escapes < > & and returns Markup (no double-escape with
     autoescape=True).
     """
 
@@ -33,7 +33,7 @@ class TrendReporter:
     def _collect_scan_history(self, output_dir: Path) -> list[dict]:
         """Walk output_dir for all report.json files, extract timestamp + risk_score.
 
-        Corrupt or partial files are skipped silently — index.html is always generated.
+        Corrupt or partial files are skipped silently - index.html is always generated.
         Results are sorted ascending by timestamp string (ISO format sorts lexicographically).
         """
         history = []
@@ -48,7 +48,7 @@ class TrendReporter:
                     }
                 )
             except (json.JSONDecodeError, KeyError, ValueError):
-                continue  # corrupt or partial file — skip silently
+                continue  # corrupt or partial file - skip silently
         return sorted(history, key=lambda h: h["timestamp"])
 
     def save(self, output_dir: Path) -> Path:

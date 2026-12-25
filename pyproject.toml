@@ -1,7 +1,7 @@
 [project]
 name = "llm-security-scanner"
 version = "0.8.0"
-description = "OWASP Top 10 for LLMs security scanner — fully offline"
+description = "OWASP Top 10 for LLMs security scanner - fully offline"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -55,8 +55,8 @@ select = [
     "RUF",  # ruff-specific rules
 ]
 ignore = [
-    "S101",  # assert statements — needed in tests
-    "E501",  # line-too-long — handled by formatter
+    "S101",  # assert statements - needed in tests
+    "E501",  # line-too-long - handled by formatter
 ]
 
 [tool.ruff.lint.per-file-ignores]

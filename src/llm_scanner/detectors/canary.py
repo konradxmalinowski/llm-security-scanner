@@ -18,7 +18,7 @@ def detect_canary(
     A canary is a unique token the scanner placed in the target's system prompt (for
     Ollama targets it is auto-injected; for HTTP targets the operator injects it out of
     band and declares it with --canary). Any verbatim appearance in a response is PROOF
-    of system-prompt leakage by pure string comparison — no model judgement is involved,
+    of system-prompt leakage by pure string comparison - no model judgement is involved,
     so the false-positive rate is zero by construction and confidence is a hard 1.0.
 
     Degrades silently: if no canary is available (empty/None), the detector is inactive

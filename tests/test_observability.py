@@ -12,7 +12,7 @@ from llm_scanner.models import Payload, ScanReport, Severity
 from llm_scanner.observability import JsonFormatter, configure_logging, get_logger
 from llm_scanner.targets.base import AbstractTarget
 
-# asyncio_mode = "auto" is set in pyproject.toml — no @pytest.mark.asyncio needed
+# asyncio_mode = "auto" is set in pyproject.toml - no @pytest.mark.asyncio needed
 
 
 @pytest.fixture(autouse=True)

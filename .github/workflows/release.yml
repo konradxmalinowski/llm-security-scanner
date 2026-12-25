@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
-      id-token: write # required for PyPI trusted publishing (OIDC) — no API token secret needed
+      id-token: write # required for PyPI trusted publishing (OIDC) - no API token secret needed
     steps:
       - uses: actions/download-artifact@v8
         with:

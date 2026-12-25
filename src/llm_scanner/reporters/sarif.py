@@ -29,7 +29,7 @@ class SarifReporter:
     Design notes:
     - artifactLocation.uri is hardcoded to "." (repo root placeholder).  LLM
       security findings have no source-file location; GitHub upload-sarif requires
-      a non-empty URI — using "." satisfies the validator while conveying that the
+      a non-empty URI - using "." satisfies the validator while conveying that the
       finding is a dynamic test result.
     - Findings where success=True AND suppressed=False appear as kind="fail" results.
     - Findings the judge could not evaluate (Outcome.ERROR) appear as kind="open"

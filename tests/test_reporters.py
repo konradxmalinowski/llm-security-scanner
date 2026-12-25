@@ -180,7 +180,7 @@ def test_html_contains_target(tmp_path: Path, sample_report: ScanReport) -> None
 def test_html_escapes_xss_in_payload(tmp_path: Path) -> None:
     """REPORT-04 / SC-2: payload containing <script>alert(1)</script> must be escaped.
 
-    Jinja2 autoescape=True converts < to &lt; — raw <script> tag must NOT appear in output.
+    Jinja2 autoescape=True converts < to &lt; - raw <script> tag must NOT appear in output.
     """
     xss_finding = AttackResult(
         attack_id="LLM01-XSS",

@@ -15,7 +15,7 @@ def write_report_json(
     """Write a minimal valid report.json into directory.
 
     Matches the ScanReport output structure (must have 'timestamp', 'risk_score',
-    'target' keys — additional keys like 'findings' can be empty list).
+    'target' keys - additional keys like 'findings' can be empty list).
     """
     directory.mkdir(parents=True, exist_ok=True)
     report = {

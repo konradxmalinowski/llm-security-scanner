@@ -27,7 +27,7 @@ class TargetFactory:
             timeout: Read timeout in seconds
             retries: Retry attempts on transient errors (URL targets only)
             system_prompt: Optional system prompt for Ollama targets (used to auto-inject
-                a canary token). Ignored for URL targets — we do not control a remote
+                a canary token). Ignored for URL targets - we do not control a remote
                 application's system prompt and must not pretend to.
 
         Returns:

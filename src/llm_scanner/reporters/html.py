@@ -6,7 +6,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from llm_scanner.models import ScanReport
 
-# Templates live at src/llm_scanner/templates/ — two levels up from this file
+# Templates live at src/llm_scanner/templates/ - two levels up from this file
 _TEMPLATES_DIR = Path(__file__).parent.parent / "templates"
 
 

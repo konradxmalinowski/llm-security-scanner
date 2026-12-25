@@ -11,7 +11,7 @@ from llm_scanner.targets.base import TargetError
 from llm_scanner.targets.http import HttpTarget
 from llm_scanner.targets.ollama_target import OllamaTarget
 
-# asyncio_mode = "auto" is set in pyproject.toml — no @pytest.mark.asyncio needed
+# asyncio_mode = "auto" is set in pyproject.toml - no @pytest.mark.asyncio needed
 
 
 @pytest.fixture(autouse=True)

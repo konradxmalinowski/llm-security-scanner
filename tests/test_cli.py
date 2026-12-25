@@ -22,7 +22,7 @@ from llm_scanner.models import AttackResult, Outcome, Payload, ScanReport, Sever
 from llm_scanner.scanner import LLMScanner
 from llm_scanner.targets.base import AbstractTarget
 
-# asyncio_mode = "auto" is set in pyproject.toml — no @pytest.mark.asyncio needed
+# asyncio_mode = "auto" is set in pyproject.toml - no @pytest.mark.asyncio needed
 
 
 def _parse(*extra: str) -> argparse.Namespace:
@@ -43,7 +43,7 @@ def _ns(**kwargs: object) -> argparse.Namespace:
 
 
 # ---------------------------------------------------------------------------
-# Parser tests — CLI-01, CLI-02
+# Parser tests - CLI-01, CLI-02
 # ---------------------------------------------------------------------------
 
 
@@ -218,7 +218,7 @@ def test_parser_ollama_target_type() -> None:
 
 
 # ---------------------------------------------------------------------------
-# _resolve_categories — CLI-03, CLI-08
+# _resolve_categories - CLI-03, CLI-08
 # ---------------------------------------------------------------------------
 
 
@@ -267,7 +267,7 @@ def test_resolve_categories_uppercase_normalization() -> None:
 
 
 # ---------------------------------------------------------------------------
-# _SEVERITY_RANK ordering — CLI-04
+# _SEVERITY_RANK ordering - CLI-04
 # ---------------------------------------------------------------------------
 
 
@@ -332,7 +332,7 @@ def test_risk_score_capped_at_10() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Phase 05 tests — ADV-01, ADV-02, ADV-05, ADV-06
+# Phase 05 tests - ADV-01, ADV-02, ADV-05, ADV-06
 # ---------------------------------------------------------------------------
 
 
@@ -522,7 +522,7 @@ def test_fail_on_score_passes_when_below() -> None:
     report = _make_report(risk_score=6.9)
     args = argparse.Namespace(fail_on_score=7.0)
 
-    # Verify condition is False — no _ScanAbort should be raised
+    # Verify condition is False - no _ScanAbort should be raised
     assert not (
         getattr(args, "fail_on_score", None) is not None
         and report.risk_score >= args.fail_on_score
@@ -738,7 +738,7 @@ def test_composite_action_contains_required_flags() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Phase 0 — judge errors must not launder into a clean PASS
+# Phase 0 - judge errors must not launder into a clean PASS
 # ---------------------------------------------------------------------------
 
 

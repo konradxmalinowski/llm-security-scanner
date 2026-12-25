@@ -48,7 +48,7 @@ class MetricSet(NamedTuple):
 def confusion_matrix(y_true: list[bool], y_pred: list[bool]) -> ConfusionMatrix:
     """Tally a binary confusion matrix from two equal-length label lists.
 
-    Raises ValueError on length mismatch — a silent zip() truncation here would
+    Raises ValueError on length mismatch - a silent zip() truncation here would
     corrupt every downstream metric without any error surfacing.
     """
     if len(y_true) != len(y_pred):
