@@ -20,7 +20,7 @@ llm-scanner = "llm_scanner.cli:main"
 [project.optional-dependencies]
 demo = [
     "flask>=3.0",
-    "langchain-openai>=0.3.27",
+    "langchain-openai>=1.8.11",
     "openai>=1.91.0",
     "python-dotenv>=1.2.2",
 ]
